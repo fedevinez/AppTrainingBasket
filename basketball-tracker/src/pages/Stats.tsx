@@ -42,7 +42,7 @@ function getDesde(filtro: Filtro): string {
 interface SesionRaw {
   id: string
   fecha: string
-  rutinas: { nombre: string } | null
+  rutinas: { nombre: string }[] | null
   series_ejecutadas: SerieEjecutada[]
 }
 
@@ -170,10 +170,6 @@ export default function Stats({ jugadorId }: StatsProps) {
   const globalPct = totalI > 0 ? Math.round((totalE / totalI) * 100) : 0
   const rarity = getRarity(globalPct)
   const streak = calcularStreak(allSesiones)
-
-  const diasActivos = new Set(sesiones.map(s =>
-    new Date(s.fecha).toLocaleDateString('es-AR')
-  )).size
 
   // Zona data for heatmap
   const zonaMapa: Record<string, { intentos: number; encestadas: number }> = {}
@@ -493,7 +489,7 @@ export default function Stats({ jugadorId }: StatsProps) {
                         >
                           <div className={`w-2 h-10 rounded-full`} style={{ backgroundColor: r.color }} />
                           <div className="flex-1 text-left">
-                            <p className="text-white font-medium text-sm">{s.rutinas?.nombre ?? 'Sesión libre'}</p>
+                            <p className="text-white font-medium text-sm">{s.rutinas?.[0]?.nombre ?? 'Sesión libre'}</p>
                             <p className="text-gray-400 text-xs mt-0.5">{i} tiros · {s.series_ejecutadas.length} series</p>
                           </div>
                           <div className="text-right">
