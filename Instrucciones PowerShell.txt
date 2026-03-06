@@ -1,0 +1,5 @@
+Resetear el servidor localhost en powershell
+
+$env:Path = "C:\Program Files\nodejs;" + $env:Path; Set-Location "C:\Users\Fede\Documents\Verdent-AppTrainingBasket\basketball-tracker"; npm.cmd run dev -- --host
+
+
